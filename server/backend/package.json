@@ -1,0 +1,12 @@
+{
+  "name": "gitmyn-backend",
+  "version": "1.3.0",
+  "private": true,
+  "description": "GitMyn V1.3 backend — own control plane over a replaceable Git engine adapter. SQLite (node:sqlite), server-controlled pre-receive hooks, zero npm dependencies (Node >= 22).",
+  "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/integration.test.js && node test/v12.test.js && node test/v13.test.js"
+  }
+}

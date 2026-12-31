@@ -1,0 +1,25 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+*service-account*.json
+*secret*
+credentials.json
+
+# Raw archives / personal data
+archives/
+conversations.json
+*.zip
+
+# OS / Build
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc

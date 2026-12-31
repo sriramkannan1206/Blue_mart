@@ -1,0 +1,33 @@
+# GitMyn — Forgejo engine (CEO APPROVED 2026-12-30, see docs/ADR-0001-forgejo-engine.md)
+# Pinned: Forgejo 15.0.15 LTS (supported until 15 Jul 2027, endoflife.date / forgejo.org/releases).
+# ₹0 self-hosted Git transport behind the GitMyn control plane (server/backend).
+# Start:  docker compose up -d   (from this folder)   Stop: docker compose down
+services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:15.0.15
+    container_name: gitmyn-forgejo
+    restart: unless-stopped
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - FORGEJO__database__DB_TYPE=sqlite3
+      - FORGEJO__server__DOMAIN=git.myn.local
+      - FORGEJO__server__ROOT_URL=https://git.myn.local/
+      - FORGEJO__server__DISABLE_REGISTRATION=true
+      - FORGEJO__service__DISABLE_REGISTRATION=true
+      - FORGEJO__security__INSTALL_LOCK=true
+    volumes:
+      - ./data:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "3000:3000"   # web UI + REST API (put behind your TLS reverse proxy)
+      - "222:22"      # SSH Git transport: git@git.myn.local (port 222 via ~/.ssh/config)
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    # Larger teams: switch DB_TYPE to postgres and add a postgres service.
+    # SQLite is correct for the V1.1 small-team deployment.
